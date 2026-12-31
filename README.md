@@ -2,6 +2,18 @@
 
 Standalone copy of the public storefront at [The Nerdiest Wanderer](https://thenerdiestwanderer.com/). It includes the 69 bag tags, collections, product photos, travel bags page, blog guides and contact page.
 
+## Open GitHub main from RStudio
+
+Paste this line into the R console and press Enter.
+
+```r
+source("https://raw.githubusercontent.com/thenerdiestwanderer-cell/Store-Front/main/Store_Front_Run.R")
+```
+
+Each run downloads a fresh copy of `main` into an R temporary folder and opens the storefront in your default browser. Keep R open while browsing. If the browser stays closed, paste the address printed in the console into your browser.
+
+If you already have `httpuv`, R serves the site on your computer only. Press Esc in RStudio to stop it. Otherwise, R opens the local HTML file directly. The launcher does not install packages or overwrite a local checkout.
+
 ## Open locally
 
 Download the repository ZIP, extract the whole folder and open `index.html` in a modern browser. Keep the folders together. No build or package installation is required.
