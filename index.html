@@ -2,6 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; img-src 'self' file: data:; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Cool Luggage &amp; Bag Tags | The Nerdiest Wanderer – Wander Essentials</title>
     <meta name="description" content="Clip-on luggage and bag ID tags in animal, space, food and golf designs. Find your tag at Wander Essentials.">
@@ -88,13 +89,7 @@
               <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="var(--icon-stroke-width)" d="m12.5 12.5 3.25 3.25"></path>
             </svg>
           </button>
-          <a href="https://thenerdiestwanderer.com/account" aria-label="Account" class="icon-button">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none">
-            <circle cx="10" cy="6.5" r="2.75" stroke="currentColor" stroke-width="var(--icon-stroke-width)"></circle>
-            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="var(--icon-stroke-width)" d="m5.172 14.591-.437.786a.588.588 0 0 0 .514.873h9.502a.588.588 0 0 0 .514-.873l-.437-.786a5.523 5.523 0 0 0-9.656 0"></path>
-          </svg>
-          </a>
-          <button data-open="bag" class="bag-button flex items-center gap-1 relative" aria-label="Cart (0 items)">
+          <button data-open="bag" class="bag-button flex items-center gap-1 relative" aria-label="Bag (0 items)">
             <span class="hidden sm:inline font-heading text-base md:text-xl leading-none">Bag</span>
             <span class="relative block h-11 w-14 sm:h-14 sm:w-20 md:h-16 md:w-24">
               <img src="images/closed.png" alt="" class="size-full object-contain">
@@ -108,8 +103,12 @@
 
     <main class="flex-1" id="main-content" tabindex="-1">
       <div id="home">
-        <aside class="bg-on-surface text-surface" aria-label="Black Friday Sale: 30% off orders $20 or more">
-          <a href="#/collections/all" class="group mx-auto flex w-full max-w-page flex-wrap items-center justify-center gap-x-3 gap-y-0.5 px-margin py-2.5 text-center"><span class="font-heading text-sm md:text-base text-sun">Black Friday Sale: 30% off orders $20 or more</span> <span class="hidden lg:inline text-sm text-surface/85">No code needed, the discount applies at checkout.</span> <span class="font-body text-xs md:text-sm font-bold uppercase tracking-wider underline underline-offset-4 group-hover:text-sun">Shop the sale <span aria-hidden="true">→</span></span></a>
+        <aside class="bg-on-surface text-surface" aria-label="Store preview">
+          <a href="#/pages/store-information" class="group mx-auto flex w-full max-w-page flex-wrap items-center justify-center gap-x-3 gap-y-0.5 px-margin py-2.5 text-center">
+            <span class="font-heading text-sm md:text-base text-sun">Standalone preview</span>
+            <span class="text-sm text-surface/85">Orders and payments are off.</span>
+            <span class="hidden lg:inline font-body text-sm font-bold uppercase tracking-wider underline underline-offset-4 group-hover:text-sun">How it works →</span>
+          </a>
         </aside>
         <section class="relative isolate min-h-[60svh] md:min-h-[72svh] overflow-hidden [&amp;&gt;img]:object-[65%_40%] md:[&amp;&gt;img]:object-center" aria-labelledby="home-hero-heading">
           <img src="images/rainbow.jpg" loading="eager" fetchpriority="high" alt="" width="1264" height="848" class="pointer-events-none absolute inset-0 -z-10 size-full object-cover" aria-hidden="true">
@@ -282,16 +281,13 @@
           <div class="w-full max-w-page mx-auto px-margin py-10 md:py-14 lg:py-20 grid gap-6 lg:grid-cols-2 lg:items-center lg:gap-16">
             <div class="flex flex-col gap-3">
               <h2 class="font-heading text-5xl text-pretty max-md:text-3xl md:text-4xl lg:text-5xl leading-tight tracking-tight text-balance text-sun" id="home-closer-heading">Lost luggage is so last decade.</h2>
-              <p class="m-0 max-w-xl text-sm md:text-base text-surface/90">Get first dibs on new designs and sales. Join the list for travel-ready tags in your inbox, no spam.</p>
+              <p class="m-0 max-w-xl text-sm md:text-base text-surface/90">Find a design you’ll spot on the carousel, from a bright pink flamingo to a little green alien.</p>
             </div>
             <div class="flex flex-col gap-3">
-              <form method="post" action="https://thenerdiestwanderer.com/contact#home-newsletter" id="home-newsletter" accept-charset="UTF-8" class="flex w-full flex-col gap-2 sm:flex-row" title="Sign up on thenerdiestwanderer.com">
-                <input type="hidden" name="form_type" value="customer">
-                <input type="hidden" name="utf8" value="✓">
-                <input type="hidden" name="contact[tags]" value="newsletter">
-                <label for="home-newsletter-email" class="sr-only">Email address</label>
-                <input id="home-newsletter-email" type="email" name="contact[email]" required autocomplete="email" placeholder="Email address" class="h-12 w-full min-w-0 flex-1 rounded-button border-2 border-surface/40 bg-surface px-4 text-base text-on-surface placeholder:text-on-surface-secondary focus:border-sun focus:outline-none">
-                <button type="submit" class="h-12 shrink-0 rounded-button bg-sun px-6 font-body text-sm md:text-base font-bold uppercase tracking-wider text-on-surface hover:brightness-95">Sign up</button>
+              <form role="search" aria-label="Find a tag" class="flex w-full flex-col gap-2 sm:flex-row">
+                <label for="find-tag" class="sr-only">Find a tag</label>
+                <input id="find-tag" name="q" type="search" placeholder="Try flamingo or alien" class="h-12 w-full min-w-0 flex-1 rounded-button border-2 border-surface/40 bg-surface px-4 text-base text-on-surface placeholder:text-on-surface-secondary focus:border-sun focus:outline-none">
+                <button type="submit" class="h-12 shrink-0 rounded-button bg-sun px-6 font-body text-sm md:text-base font-bold uppercase tracking-wider text-on-surface hover:brightness-95">Search</button>
               </form>
               <a href="#/pages/bag-tags" class="self-start font-body text-sm font-semibold text-surface underline underline-offset-4 hover:text-sun">Find your tag <span aria-hidden="true">→</span></a>
             </div>
@@ -316,15 +312,10 @@
         </div>
         <div class="border-t border-border pt-6 flex flex-col gap-3 text-xs text-on-surface-secondary md:flex-row md:flex-wrap md:items-center md:justify-between">
           <p class="m-0">© 2026 Wander Essentials</p>
-          <nav aria-label="Policies">
-            <ul role="list" class="flex flex-wrap gap-x-4 gap-y-2">
-              <li><a href="https://thenerdiestwanderer.com/policies/privacy-policy" class="inline-flex items-center min-h-touch-target font-normal no-underline text-on-surface-secondary hover:text-on-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-safe:transition-colors"> Privacy policy </a></li>
-              <li><a href="https://thenerdiestwanderer.com/policies/terms-of-service" class="inline-flex items-center min-h-touch-target font-normal no-underline text-on-surface-secondary hover:text-on-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-safe:transition-colors"> Terms of service </a></li>
-              <li><a href="https://thenerdiestwanderer.com/policies/refund-policy" class="inline-flex items-center min-h-touch-target font-normal no-underline text-on-surface-secondary hover:text-on-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-safe:transition-colors"> Refund policy </a></li>
-              <li><a href="https://thenerdiestwanderer.com/policies/shipping-policy" class="inline-flex items-center min-h-touch-target font-normal no-underline text-on-surface-secondary hover:text-on-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-safe:transition-colors"> Shipping policy </a></li>
-            </ul>
+          <nav aria-label="Store information" class="flex gap-4">
+            <a class="hover:underline" href="#/pages/store-information">Store information &amp; privacy</a>
+            <a class="hover:underline" href="#/pages/contact">Contact</a>
           </nav>
-          <p class="m-0 [&amp;_a]:text-on-surface-secondary [&amp;_a]:no-underline [&amp;_a:hover]:text-on-surface [&amp;_a:focus-visible]:outline-2 [&amp;_a:focus-visible]:outline-offset-2 [&amp;_a:focus-visible]:outline-accent [&amp;_a]:motion-safe:transition-colors"><a target="_blank" rel="nofollow" href="https://www.shopify.com/">Powered by Shopify</a></p>
         </div>
       </div>
     </footer>
@@ -384,7 +375,7 @@
 
     <dialog id="bag" aria-labelledby="bag-title" class="drawer">
       <div class="drawer-head">
-        <h2 id="bag-title">Cart</h2>
+        <h2 id="bag-title">Your bag</h2>
         <button aria-label="Close" data-close>×</button>
       </div>
       <div id="bag-contents"></div>
@@ -491,6 +482,23 @@
       </section>
     </template>
 
+    <template data-page="/pages/store-information">
+      <section class="max-w-page mx-auto px-margin py-12">
+        <article class="max-w-prose mx-auto">
+          <h1 class="font-heading text-4xl tracking-tight mb-6">Store information &amp; privacy</h1>
+          <div class="richtext">
+            <h2>Browsing the preview</h2>
+            <p>Explore the collection and save designs to your bag. Prices and availability come from the catalog saved with this website. You can save a design even when it’s marked sold out.</p>
+            <h2>Orders and returns</h2>
+            <p>This preview doesn’t take orders, process payments or arrange shipping. For help with a previous order, <a href="#/pages/contact">contact Wander Essentials</a>.</p>
+            <h2>What stays on your device</h2>
+            <p>Your browser stores the items and quantities in your bag when local storage is available. Removing the items clears the list. Searches run on your device. The contact page prepares a draft for you to review and send through your email app.</p>
+            <p><a href="#/collections/all">Browse all tags →</a></p>
+          </div>
+        </article>
+      </section>
+    </template>
+
     <template data-page="/pages/contact">
       <section class="w-full max-w-page mx-auto px-margin">
         <div class="grid grid-cols-1 gap-12 py-12 md:grid-cols-5">
@@ -498,31 +506,34 @@
             <h1 class="font-heading text-5xl text-pretty max-md:text-3xl md:text-4xl leading-tight tracking-tight text-balance mb-6">Contact</h1>
           </div>
           <div class="md:col-span-3">
-            <form method="post" action="https://thenerdiestwanderer.com/contact#contact_form" id="contact_form" accept-charset="UTF-8" class="contact-form">
-              <input type="hidden" name="form_type" value="contact">
-              <input type="hidden" name="utf8" value="✓">
+            <form id="contact_form" class="contact-form">
               <div class="flex flex-col gap-4">
                 <div class="space-y-1.5">
                   <label for="contact-name" class="block text-sm font-medium text-on-surface">Name<span class="text-critical ms-0.5" aria-hidden="true">*</span><span class="sr-only"> (required)</span></label>
-                  <input type="text" id="contact-name" name="contact[name]" class="rounded-none border-on-surface aria-invalid:border-critical" value="" autocomplete="name" required aria-required="true">
+                  <input type="text" id="contact-name" name="name" class="rounded-none border-on-surface aria-invalid:border-critical" value="" autocomplete="name" required aria-required="true">
                 </div>
                 <div class="space-y-1.5">
                   <label for="contact-email" class="block text-sm font-medium text-on-surface">Email<span class="text-critical ms-0.5" aria-hidden="true">*</span><span class="sr-only"> (required)</span></label>
-                  <input type="email" id="contact-email" name="contact[email]" class="rounded-none border-on-surface aria-invalid:border-critical" value="" autocomplete="email" autocorrect="off" autocapitalize="off" required aria-required="true">
+                  <input type="email" id="contact-email" name="email" class="rounded-none border-on-surface aria-invalid:border-critical" value="" autocomplete="email" autocorrect="off" autocapitalize="off" required aria-required="true">
                 </div>
                 <div class="space-y-1.5">
                   <label for="contact-phone" class="block text-sm font-medium text-on-surface">Phone (optional)</label>
-                  <input type="tel" id="contact-phone" name="contact[phone]" class="rounded-none border-on-surface aria-invalid:border-critical" value="" autocomplete="tel">
+                  <input type="tel" id="contact-phone" name="phone" class="rounded-none border-on-surface aria-invalid:border-critical" value="" autocomplete="tel">
                 </div>
                 <div class="space-y-1.5">
                   <label for="contact-message" class="block text-sm font-medium text-on-surface">Message<span class="text-critical ms-0.5" aria-hidden="true">*</span><span class="sr-only"> (required)</span></label>
-                  <textarea id="contact-message" name="contact[body]" class="rounded-none border-on-surface aria-invalid:border-critical" rows="6" required aria-required="true"></textarea>
+                  <textarea id="contact-message" name="body" class="rounded-none border-on-surface aria-invalid:border-critical" rows="6" required aria-required="true"></textarea>
                 </div>
                 <div>
-                  <button type="submit" class="inline-flex items-center justify-center gap-2 font-medium motion-safe:transition-[color,background-color,border-color,opacity,transform] motion-safe:active:scale-[0.97] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent button-primary h-11 px-4 text-sm rounded-button">Send message</button>
+                  <button type="submit" class="inline-flex items-center justify-center gap-2 font-medium motion-safe:transition-[color,background-color,border-color,opacity,transform] motion-safe:active:scale-[0.97] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent button-primary h-11 px-4 text-sm rounded-button">Prepare email</button>
                 </div>
               </div>
-              <p class="mt-4 text-sm text-on-surface-secondary">This form sends your message through <a class="underline" href="https://thenerdiestwanderer.com/pages/contact">our Shopify store</a>.</p>
+              <p class="mt-4 text-sm text-on-surface-secondary">Review your draft, then send it from your email app to <span id="contact-address">thenerdiestwanderer@gmail.com</span>.</p>
+              <div id="email-draft" class="mt-4" hidden>
+                <label for="draft-text" class="block mb-2 font-bold">Your draft</label>
+                <textarea id="draft-text" readonly rows="6"></textarea>
+                <a id="open-email" class="inline-block mt-4 underline">Open in email app</a>
+              </div>
             </form>
           </div>
         </div>
@@ -620,7 +631,7 @@
           <h1 class="font-heading text-5xl text-pretty max-md:text-2xl md:text-3xl lg:text-4xl leading-tight tracking-tight text-balance" data-title></h1>
           <div class="mt-4" data-product-price>
             <div data-price class="font-heading text-lg text-pretty inline-flex items-baseline gap-2 flex-wrap text-3xl text-interactive"></div>
-            <p class="font-body text-sm text-pretty mt-3 inline-block rounded-full bg-sun/50 px-3 py-1 font-semibold text-on-surface">Black Friday: 30% off orders $20 or more, applied at checkout</p>
+            <p class="font-body text-sm text-pretty mt-3 inline-block rounded-full bg-sun/50 px-3 py-1 font-semibold text-on-surface">Catalog preview · Orders are off</p>
             <hr class="mt-6 border-on-surface/15">
           </div>
         </div>
@@ -634,7 +645,7 @@
             </div>
           </div>
           <button id="add-to-bag" class="button-primary h-14 px-6 text-base font-bold uppercase tracking-[0.1em] rounded-button w-full"></button>
-          <a id="check-stock" class="block text-center mt-3 text-sm underline underline-offset-4"></a>
+          <a id="check-product" href="#/pages/contact" class="block text-center mt-3 text-sm underline underline-offset-4">Ask about this tag</a>
         </div>
         <h2 class="sr-only">Product details</h2>
         <ul role="list" class="grid gap-3 text-sm text-on-surface">
@@ -661,7 +672,7 @@
                 <polyline points="20 6 9 17 4 12"></polyline>
               </svg>
             </span>
-            <span class="font-body text-sm text-pretty">Secure checkout</span>
+            <span class="font-body text-sm text-pretty">Easy to spot at baggage claim</span>
           </li>
         </ul>
         <div class="border-t border-on-surface/15">
@@ -688,11 +699,7 @@
               </span>
             </summary>
             <div class="richtext pb-6 text-base">
-              Get the details in our
-              <a href="https://thenerdiestwanderer.com/policies/shipping-policy">shipping policy</a>
-              and
-              <a href="https://thenerdiestwanderer.com/policies/refund-policy">refund policy</a>
-              .
+              This preview does not accept orders. For help with shipping or returns on an existing order, <a href="#/pages/contact">contact us</a>.
             </div>
           </details>
         </div>

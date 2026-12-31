@@ -3,7 +3,6 @@
 const $ = selector => document.querySelector(selector);
 const page = $('#page');
 const homeTitle = document.title;
-const shop = 'https://thenerdiestwanderer.com';
 const categories = Object.entries(collections).filter(([, c]) => c.image);
 const byId = new Map(products.map(product => [product.id, product]));
 const money = cents => '$' + (cents / 100).toFixed(2);
@@ -208,31 +207,28 @@ function renderProduct(product) {
   $('[data-price]').innerHTML = price(product);
   $('[data-description]').innerHTML = product.description.map(p => `<p>${escapeHTML(p)}</p>`).join('') +
     `<ul>${features[product.features].map(f => `<li>${escapeHTML(f)}</li>`).join('')}</ul>`;
-  const check = $('#check-stock');
-  check.href = shop + '/products/' + product.handle;
-  check.textContent = 'Check live availability';
+  $('#check-product').href = '#/pages/contact?tag=' + encodeURIComponent(product.id);
   const add = $('#add-to-bag');
-  add.textContent = product.available ? 'Add to bag' : 'Sold out';
-  add.disabled = !product.available;
+  add.textContent = 'Save to bag';
   const quantity = $('#quantity');
   for (const step of page.querySelectorAll('[data-step]')) {
     step.onclick = () => quantity.stepUp(Number(step.dataset.step));
   }
   add.onclick = () => {
-    if (!product.available || !quantity.reportValidity()) return;
+    if (!quantity.reportValidity()) return;
     setQuantity(product, (bag[product.id] || 0) + quantity.valueAsNumber);
     $('#bag').showModal();
   };
 }
 
-// Store only quantities locally. Shopify checks stock and handles payment.
+// The bag is a saved list. It does not reserve inventory or submit orders.
 const storageKey = 'wander-essentials-bag';
 const bag = {};
 try {
   const saved = JSON.parse(localStorage.getItem(storageKey));
   for (const product of products) {
     const qty = saved?.[product.id];
-    if (product.available && Number.isInteger(qty) && qty > 0 && qty <= 99) bag[product.id] = qty;
+    if (Number.isInteger(qty) && qty > 0 && qty <= 99) bag[product.id] = qty;
   }
 } catch { /* Storage can be disabled when opening the file directly. */ }
 
@@ -248,9 +244,8 @@ function renderBag() {
   const count = items.reduce((n, item) => n + item.qty, 0);
   $('#bag-count').hidden = !count;
   $('#bag-count').textContent = count;
-  $('[data-open="bag"]').setAttribute('aria-label', `Cart (${count} items)`);
+  $('[data-open="bag"]').setAttribute('aria-label', `Bag (${count} items)`);
   const subtotal = items.reduce((sum, {p, qty}) => sum + p.price * qty, 0);
-  const checkout = shop + '/cart/' + items.map(({p, qty}) => p.variant + ':' + qty).join(',');
   $('#bag-contents').innerHTML = count ? items.map(({p, qty}) => `
     <div class="bag-item">
       <img src="${p.images[0].file}" alt="" width="82" height="82">
@@ -266,8 +261,9 @@ function renderBag() {
       </div>
     </div>`).join('') + `
     <p class="my-6 font-bold">Subtotal ${money(subtotal)}</p>
-    <a href="${checkout}" class="${button} w-full">Check out on Shopify</a>` :
-    `<div class="text-center py-12"><p class="mb-6">Your cart is empty.</p>
+    <p class="mb-4 text-sm">Saved on this device for reference. Orders and payments are off.</p>
+    <a href="#/pages/contact?bag=1" class="${button} w-full">Ask about these tags</a>` :
+    `<div class="text-center py-12"><p class="mb-6">Your bag is empty.</p>
       <a class="${button}" href="#/collections/all">Continue shopping</a></div>`;
 }
 
@@ -328,13 +324,24 @@ document.addEventListener('click', event => {
   }
 });
 
-for (const input of document.querySelectorAll('input[type=search]')) {
+for (const input of document.querySelectorAll('.header-search input, #search-panel input')) {
   input.oninput = input.onfocus = () => suggestions(input);
 }
 $('.header-search').onfocusout = event => {
   if (!$('.header-search').contains(event.relatedTarget)) $('#suggestions').hidden = true;
 };
 document.addEventListener('submit', event => {
+  if (event.target.id === 'contact_form') {
+    event.preventDefault();
+    const data = new FormData(event.target);
+    const draft = [data.get('body'), '', data.get('name'), data.get('email'), data.get('phone')].join('\n').trim();
+    $('#draft-text').value = draft;
+    $('#open-email').href = 'mailto:' + $('#contact-address').textContent +
+      '?subject=Wander%20Essentials%20inquiry&body=' + encodeURIComponent(draft);
+    $('#email-draft').hidden = false;
+    $('#draft-text').focus();
+    return;
+  }
   if (event.target.getAttribute('role') !== 'search') return;
   event.preventDefault();
   const query = event.target.elements.q.value.trim();
@@ -355,6 +362,13 @@ function render() {
   $('dialog[open]')?.close();
   if (template) {
     page.append(template.content.cloneNode(true));
+    if (path === '/pages/contact') {
+      const tag = byId.get(params.get('tag'));
+      const items = params.has('bag') ? Object.entries(bag).map(([id, qty]) => qty + ' × ' + byId.get(id).title) : [];
+      if (tag) items.push(tag.title);
+      if (items.length) $('#contact-message').value = "I'd like to ask about the following:\n" + items.join('\n');
+      $('#contact_form').oninput = () => { $('#email-draft').hidden = true; };
+    }
   } else if (product) {
     renderProduct(product);
   } else if (['/pages/bag-tags', '/collections/all', '/search'].includes(path) ||
@@ -372,7 +386,7 @@ for (const menu of document.querySelectorAll('[data-collection-links]')) {
   menu.innerHTML = categories.map(([id, c]) => `<a class="text-on-surface no-underline" href="#/collections/${id}">${escapeHTML(c.title)}</a>`).join('');
 }
 $('[data-collection-list]').innerHTML = collectionList();
-$('#best-sellers').innerHTML = products.filter(p => p.available).sort(sorts['Best selling']).slice(0, 4).map(card).join('');
+$('#best-sellers').innerHTML = [...products].sort(sorts['Best selling']).slice(0, 4).map(card).join('');
 renderBag();
 render();
 window.addEventListener('hashchange', render);
